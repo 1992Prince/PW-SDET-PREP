@@ -75,16 +75,16 @@ console.log(fullStack);
 
 //4. ADD ELEMENTS TO AN ARRAY (WITHOUT MODIFYING ORIGINAL)
 
-const numbers = [10, 20, 30];
+const numbers3 = [10, 20, 30];
 
 // Add element at the end
-const newNumbers = [...numbers, 40];
+const newNumbers3 = [...numbers, 40];
 
-console.log(newNumbers);
+console.log(newNumbers3);
 // [10, 20, 30, 40]
 
 // Original array remains unchanged
-console.log(numbers);
+console.log(numbers3);
 // [10, 20, 30]
 
 

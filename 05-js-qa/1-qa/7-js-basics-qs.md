@@ -32,6 +32,8 @@ node app.js
 
 # Q. What are the core components involved in Node.js code execution?
 
+What is Event Loop
+
 ### Interview Answer
 
 Node.js execution mainly involves these components:

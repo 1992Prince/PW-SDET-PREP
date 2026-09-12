@@ -1,4 +1,3 @@
-
 # Valid Parentheses
 
 ## Question

@@ -1,4 +1,3 @@
-
 ## Q-1. What is a function in JavaScript? Where are functions stored in memory?
 
 A function in JavaScript is a reusable block of code that performs a specific task. Instead of writing the same logic multiple times, we write it once and call it whenever needed.
@@ -35,7 +34,6 @@ Hello Prince
 ---
 
 ## Q-2. What are the different ways to create a function in JavaScript? (Types of Functions)
-
 
 JavaScript provides multiple ways to create functions. The most common ones are:
 
@@ -168,7 +166,6 @@ greet("Prince", function () {
 
 ## Q-3. What is a Higher-Order Function?
 
-
 A **Higher-Order Function (HOF)** is a function that either:
 
 - Accepts another function as an argument, or
@@ -215,7 +212,7 @@ This happens because of **hoisting**.
 
 A **function declaration** is completely hoisted during the memory creation phase, so JavaScript already knows about the function before executing the code.
 
-- A function declaration (named function using function keyword) is fully hoisted — meaning both the function's name AND its entire body/definition are moved to the top of the scope during compilation. 
+- A function declaration (named function using function keyword) is fully hoisted — meaning both the function's name AND its entire body/definition are moved to the top of the scope during compilation.
 - So JS already knows the complete function before execution starts, and it can be called anywhere, even above where it's written.
 
 ```javascript
@@ -232,8 +229,8 @@ On the other hand, **function expressions** and **arrow functions** are assigned
 
 Only the variable is hoisted, not its value. Until the assignment is executed, the variable is in the **Temporal Dead Zone (TDZ)** if declared with `let` or `const`.
 
-- A function expression or arrow function is assigned to a variable (const/let/var). 
-- Only the variable declaration is hoisted, not the function assigned to it. 
+- A function expression or arrow function is assigned to a variable (const/let/var).
+- Only the variable declaration is hoisted, not the function assigned to it.
 - The variable exists in memory but holds undefined (for var) or is in the "temporal dead zone" (for let/const) until the actual line of code runs and assigns the function to it.
 
 ```javascript
@@ -250,7 +247,7 @@ const sayHello = () => {
 
 Arrow functions were introduced in **ES6** and provide a shorter syntax for writing functions.
 
-- Normal functions have their own this binding and their own arguments object, 
+- Normal functions have their own this binding and their own arguments object,
 - while arrow functions don't have their own this — they inherit this from the surrounding (lexical) scope, and they don't have an arguments object either.
 
 The biggest difference is that **arrow functions do not have their own `this`**, whereas normal functions do.
@@ -290,7 +287,6 @@ obj.arrowFn();  // undefined
 ---
 
 ## Q-6. How is `this` binding different in arrow functions and normal functions?
-
 
 A **normal function** gets its own `this` depending on how it is called.
 
@@ -342,7 +338,6 @@ This happens because the arrow function takes `this` from the outer scope instea
 
 ## Q-7. What are default parameters and rest parameters?
 
-
 ### Default Parameters
 
 Default parameters allow us to assign a default value if no argument is passed.
@@ -383,6 +378,7 @@ Output
 ```
 60
 ```
+
 ```javascript
 function example(first, ...rest) {
   console.log(first); // first argument
@@ -390,10 +386,10 @@ function example(first, ...rest) {
 }
 example(1, 2, 3, 4); // first = 1, rest = [2, 3, 4]
 ```
+
 ---
 
 ## Q-8. What is an Async Function?
-
 
 An async function is a function declared with the async keyword that always returns a Promise, and allows us to use the await keyword inside it to pause execution until a Promise resolves — making asynchronous code look and behave like synchronous code (easier to read than .then() chains).
 
@@ -409,7 +405,6 @@ Async/await makes asynchronous code easier to read and write compared to Promise
 ---
 
 ## Q-9. What is a Generator Function?
-
 
 A **generator function** is a special function that can pause and resume its execution.
 
@@ -478,6 +473,18 @@ increment();
 ```
 
 Even though `counter()` has finished executing, the inner function still remembers the value of `count`. This is called a **closure**.
+
+
+Note: 
+
+* `counter()` **calls the outer function** and returns the  **inner function** .
+* `const increment = counter()` → returned inner function is stored in `increment`;  **outer function execution is completed** .
+* `counter()` **executes the outer function** → `count = 0` is created → inner function is returned → stored in `increment`.
+* The  **outer function execution is now completed** , but `count` is remembered by the returned inner function.
+* When you do `increment()`, it  **triggers the inner function** , not `counter()` again.
+* `increment()` →  **calls the returned inner function** , not the outer function.
+* The inner function **remembers and accesses** the outer function's `count` variable and increments it.
+* Calling `increment()` again calls the same inner function, which still remembers `count`; this is called a  **Closure** .
 
 ## Q-11. What is the `this` keyword in JavaScript?
 
