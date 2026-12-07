@@ -106,7 +106,7 @@ It is commonly used while assigning functions to variables or object properties.
 ### 3. Arrow Function
 
 - Introduced in ES6.
-- Shorter syntax.
+- Shorter syntax for writing functions.
 - Does not have its own `this`.
 - Cannot be called before its declaration.
 
@@ -156,6 +156,15 @@ function greet(name, callback) {
     console.log("Hello " + name);
     callback();
 }
+
+function welcome(){
+    console.log("Welcome to India");
+}
+
+// calling greet function
+greet("Prince", welcome);
+
+// or
 
 greet("Prince", function () {
     console.log("Welcome!");
@@ -261,82 +270,17 @@ The biggest difference is that **arrow functions do not have their own `this`**,
 
 ### Example
 
+
 ```javascript
-function add(a, b) {
-    return a + b;
-}
+// lets show how arrow funs and normal function examples
+// then show examples how named function have their own this but arrow fun not and it takes from surrounding lexical scope
 
-const addArrow = (a, b) => a + b;
-
-and
-
-const obj = {
-  name: "Prince",
-  normalFn: function() {
-    console.log(this.name); // "Prince" — this refers to obj
-  },
-  arrowFn: () => {
-    console.log(this.name); // undefined — this refers to outer/global scope
-  }
-};
-
-obj.normalFn(); // Prince
-obj.arrowFn();  // undefined
 ```
 
 ---
 
-## Q-6. How is `this` binding different in arrow functions and normal functions?
 
-A **normal function** gets its own `this` depending on how it is called.
-
-An **arrow function** does not create its own `this`. It inherits `this` from its surrounding (lexical) scope.
-
-### Normal Function
-
-```javascript
-const user = {
-    name: "Prince",
-    greet: function () {
-        console.log(this.name);
-    }
-};
-
-user.greet();
-```
-
-Output
-
-```
-Prince
-```
-
----
-
-### Arrow Function
-
-```javascript
-const user = {
-    name: "Prince",
-    greet: () => {
-        console.log(this.name);
-    }
-};
-
-user.greet();
-```
-
-Output
-
-```
-undefined
-```
-
-This happens because the arrow function takes `this` from the outer scope instead of the object.
-
----
-
-## Q-7. What are default parameters and rest parameters?
+## Q-6. What are default parameters and rest parameters?
 
 ### Default Parameters
 
@@ -436,18 +380,13 @@ Generators are useful when we want to generate values one at a time instead of a
 
 ## Q-10. What is Closure? Give a real-time example.
 
-A **closure** is created when an inner function remembers and can access the variables of its outer function, even after the outer function has finished executing.
+### **What is a Closure in JavaScript?**
 
-Closures are commonly used for:
+\- A closure is created when an inner function remembers and accesses variables from its outer function, even after the outer function has finished execution.
 
-- Data privacy
-- Counters
-- Caching
-- Event handlers
+### **Example**
 
-### Example
-
-```javascript
+```
 function counter() {
     let count = 0;
 
@@ -464,7 +403,7 @@ increment();
 increment();
 ```
 
-**Output**
+**Output:**
 
 ```
 1
@@ -472,100 +411,141 @@ increment();
 3
 ```
 
-Even though `counter()` has finished executing, the inner function still remembers the value of `count`. This is called a **closure**.
+### **Let's understand the execution step by step:**
 
+1. We have an outer function `counter()` with a variable `count` initialized to `0`.
+2. The outer function returns another function (inner function).
+3. The inner function accesses the outer function's variable `count`, increments it by 1 and prints its value.
+4. We call `counter()` and assign the returned inner function to the `increment` variable.
+5. **First call –&#x20;**`increment()`
+   - The inner function executes.
+   - It increments `count` from 0 to 1 and prints `1`.
+6. **Second call –&#x20;**`increment()`
+   - Even though the outer function `counter()` has finished execution, the inner function still remembers the outer function's variable `count`.
+   - It remembers the previous value `1`, increments it to `2` and prints `2`.
+7. **Third call –&#x20;**`increment()`
+   - Similarly, the inner function remembers the previous value `2`.
+   - It increments it to `3` and prints `3`.
 
-Note: 
+**Important point:**
 
-* `counter()` **calls the outer function** and returns the  **inner function** .
-* `const increment = counter()` → returned inner function is stored in `increment`;  **outer function execution is completed** .
-* `counter()` **executes the outer function** → `count = 0` is created → inner function is returned → stored in `increment`.
-* The  **outer function execution is now completed** , but `count` is remembered by the returned inner function.
-* When you do `increment()`, it  **triggers the inner function** , not `counter()` again.
-* `increment()` →  **calls the returned inner function** , not the outer function.
-* The inner function **remembers and accesses** the outer function's `count` variable and increments it.
-* Calling `increment()` again calls the same inner function, which still remembers `count`; this is called a  **Closure** .
+- Normally, we might expect the outer function's variables to become unavailable after its execution finishes.
+- But because the inner function maintains a reference to the outer function's lexical environment, the `count` variable remains accessible.
+- This behaviour is called a **Closure**.
 
 ## Q-11. What is the `this` keyword in JavaScript?
 
-The `this` keyword refers to an object, but **its value depends on where and how it is used.**
+- this keyword refers to the context in which a function is used.
 
-### 1. `this` in JavaScript Classes
+- Its purpose is to allow functions to access and manipulate data within their execution context.
 
-Here, `this` refers to the **current object (instance)** of the class.
+- In different contexts, this keyword behaves differently.
 
-```javascript
-class Employee {
+- In interview, the easiest way to explain: this refers to the object that is calling the function.
 
-    constructor(name) {
-        this.name = name;
+1. this inside an object
+- When a regular function is called as an object method, this refers to that object.
+- In the below example:
+  - fullName is a function expression.
+  - We are calling it as an object method using person.fullName().
+  - Therefore, this refers to the person object.
+  
+let person = {
+    firstName: 'John',
+    lastName: 'Doe',
+
+    fullName: function() {
+        return this.firstName + " " + this.lastName;
+    }
+};
+
+console.log(person.fullName()); // John Doe
+
+
+2. this inside a class
+- Inside a class, this refers to the current object (instance) of the class.
+- It allows us to access the object's properties and methods.
+
+class Person {
+    constructor(firstName) {
+        this.firstName = firstName;
     }
 
     greet() {
-        console.log(this.name);
+        console.log("Hello " + this.firstName);
     }
-
 }
 
-const emp = new Employee("Prince");
+const person1 = new Person("John");
 
-emp.greet();
-```
+person1.greet(); // Hello John
 
-**Output**
+- Here, this refers to the current object person1.
+- this.firstName accesses the property of that object.
+3. this inside an arrow function
+- Arrow functions don't have their own this.
+- They inherit this from their surrounding scope.
+- This is called lexical this.
 
-```
-Prince
-```
 
----
+ ## What is function currying? Explain with an example.
 
-### 2. `this` in Normal Functions
+ - Suppose we have below function with two parameters that returns sum of two nums and we are passing numbers are arguments
+function add(x,y){
+	return x+y;
+}
 
-A normal function gets **its own `this`**, and its value depends on **how the function is called**.
+console.log(add(10,10)); // 20
 
-```javascript
-const user = {
-    name: "Prince",
 
-    greet() {
-        console.log(this.name);
-    }
-};
+// in above function we are passing both the parameters as once
+// but with help of currying, we can pass these parameters one by one
 
-user.greet();
-```
+function add(x){
+  return function(y){
+    return x + y;
+  }
+}
 
-**Output**
+const addTwo = add(2); // here we are passing outer fun add parameter x val
+console.log(addTwo(2));//4 // here we are passing another fun parameter
 
-```
-Prince
-```
+console.log();
 
-Here, `this` refers to the `user` object because `user` is calling the function.
+// we can also pass the both the parameters togethoer
+console.log(add(20)(20)) // 40
 
----
+ ## What are `call()`, `apply()` and `bind()` methods? What is the difference between them?
 
-### 3. `this` in Arrow Functions
+ 
+These are built-in JS functions and are used to control the value of this within the functions
+and to pass the arguments to functions in diff way.
 
-An arrow function **does not have its own `this`**. It inherits `this` from its **lexical (parent) scope**.
+const obj = {
+  name: "John"
+}
 
-```javascript
-const user = {
-    name: "Prince",
+function greet(message){
+  console.log(`${message} - ${this.name}`)
+}
 
-    greet: () => {
-        console.log(this.name);
-    }
-};
+// we are going to control value of this with help of call method
+// we will call greet with first param obj that will be context for greet
+// this and second parameter will be assignemnt for message
 
-user.greet();
-```
+greet.call(obj, "Hello") // Hello - John
 
-**Output**
+console.log();
 
-```
-undefined
-```
+// apply method is similar to call method but it accepts the args as an array
 
-Here, `this` comes from the outer scope, not from the `user` object.
+greet.apply(obj, ["Hello"]) // Hello - John
+
+console.log();
+
+// bind function returns the new function wch allows us to set the value
+/// of this and optionally some initial args
+
+const bindFunction = greet.bind(obj);
+bindFunction("Hi"); // Hi - John
+
