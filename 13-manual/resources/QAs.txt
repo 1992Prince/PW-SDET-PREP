@@ -1,0 +1,659 @@
+Start from here
+=================
+
+Category 1: Intro, Experience, Project Overview 
+-----------------------------------------------
+
+Q- Walk me through your career, current project, and responsibilities as an Automation Lead.
+
+### Tell Me About Yourself
+
+1. **Career Summary:** I have 10.5 years of experience in Quality Engineering and Test Automation. I’m currently working as a **Senior SDET Lead at Accenture**, where I have worked across multiple domains, including Allstate, ETS (Education Testing Services), and Telecom.
+
+2. **Current Project:** Currently, I’m working on a large telecom program where multiple Agile teams develop different applications supporting the end-to-end customer journey, covering customer onboarding, product and order creation, site survey, and billing.
+
+3. **Current Role & Responsibilities:** I’m part of the TCoE team, where I contribute to developing and enhancing automation frameworks, enabling other teams to adopt automation, and providing technical support. Alongside this, I also lead the E2E regression automation team, managing automation activities and ensuring end-to-end regression coverage.
+
+4. **Career Objective:** I’m looking for an opportunity where I can leverage my technical and leadership experience to scale automation across teams, strengthen shift-left quality practices, and build fast, reliable CI/CD quality gates that engineering teams can trust.
+
+
+
+
+Q - Can you walk us through your career journey and highlight the key projects where you demonstrated leadership in test automation?
+
+1. Overall experience: I have around 10+ years of experience in Quality Engineering and Test Automation.
+
+2. Domain exposure: I have worked on multiple projects across different domains, including Education, Insurance and Telecom.
+
+3. Initial career: In the early stages of my career, my role was primarily focused on system testing, developing automation regression scripts and executing functional and regression testing.
+
+4. TCoE experience: For the last few years, I have been part of the TCoE team, where I contribute to automation framework development and enhancements, conduct POCs, and enable different application teams to adopt automation practices. I also support teams with technical challenges, framework issues and CI/CD integration.
+
+5. Current leadership role: Currently, I work as a Senior SDET Lead, where I lead a team of 6 automation engineers for a telecom project. I handle automation planning, scenario prioritization, effort estimation, task allocation, technical guidance and delivery tracking. We have automated 130 out of 136 E2E regression scenarios.
+
+Closing statement:
+
+Overall, my journey has evolved from hands-on testing and automation development to framework engineering, cross-team automation enablement and leading automation teams.
+
+
+
+
+2 - Explain me your project application, arch and team size?
+
+
+### **Project Application, Architecture and Team Size**
+
+1\. **Project overview:** I am currently working on a telecom-based platform that provides services such as Broadband, VoIP and IVR to customers.
+
+2\. **Application purpose:** The application manages the complete customer journey, from onboarding to product provisioning and billing.
+
+3\. **Key business flows:** The journey mainly involves four stages:
+
+- Customer onboarding – creating customer profiles.
+- Product and order creation – selecting services and placing orders.
+- Site survey – checking technical feasibility.
+- Billing – activating billing accounts and generating invoices.
+
+4\. **Application architecture:** It is a multi-application environment where different teams manage individual business areas such as Customer, Ordering, Field Operations and Billing. These applications are integrated to support the end-to-end customer journey.
+
+5\. **My team's responsibility:** Our E2E team validates the complete business journey across these applications, mainly through UI automation and data-flow validation.
+
+6\. **Team size:** I lead a team of 6 automation engineers. Each engineer owns a specific application or portfolio of regression scenarios.
+
+**Key point:** We focus on validating the integration and complete customer journey across applications, rather than testing each application in isolation.
+
+
+
+
+
+3- What is the testing process your team is following?
+
+
+### **Testing Process Followed in Our Project**
+
+Our project follows a **monthly release cycle**, with different application teams following Agile methodologies and ceremonies.
+
+1\. **Release Planning:** Each release runs for one month. As per the release calendar, the first two weeks are primarily used by individual application teams to complete development and testing and make their builds available in the lower environment. The E2E QA team gets the remaining release window for integrated testing.
+
+2\. **Feature Refinement Calls:** Our E2E team participates in release-level feature refinement calls. PO/BA walk us through the stories, impacted applications and business flows, followed by discussions with the development teams around acceptance criteria.
+
+3\. **QA Lead Responsibilities:** As QA Lead, I make sure:
+
+- I understand the story and its business requirements.
+- All impacted applications and downstream changes are identified.
+- Acceptance criteria are clear and testable.
+- Data dependencies, such as PIN-code-based availability, are understood.
+- Third-party dependencies and end-to-end data movement are identified.
+
+4\. **Test Planning:** Once requirements are clear, the team prepares test scenarios, reviews test coverage, identifies dependencies and prepares the required test data.
+
+5\. **Build Verification:** Once builds are available in the QA environment, we trigger smoke tests to verify build stability and critical application functionality.
+
+6\. **E2E System Testing:** We start validating complete business journeys across applications. We prioritize P1/P2 scenarios and aim to complete them during the first week, while identifying and raising progression defects early.
+
+7\. **Automation Execution:** In parallel, the automation team executes smoke, BVT and regression scenarios. Since this is an E2E project, most of our automation coverage is UI-based.
+
+8\. **Defect Management:** We raise defects, participate in defect triage calls, coordinate with development teams and validate fixes as updated builds are deployed.
+
+9\. **Code Freeze:** Before code freeze, our focus is to complete critical testing and raise major progression defects. After code freeze, development teams cannot make code changes without stakeholder approval.
+
+10\. **Daily Status Reporting:** We share daily testing reports covering execution progress, passed/failed scenarios, open defects, blockers and overall release status.
+
+11\. **Release Sign-off:** Before release closure, we verify that exit criteria are met:
+
+- P1/P2 scenarios are successfully executed.
+- Critical business flows are tested.
+- All high/critical defects are closed or have an agreed disposition.
+- Major release flows are demonstrated to stakeholders.
+
+12\. **Final QA Sign-off:** We share the final test execution report, defect summary, outstanding risks and testing status with stakeholders and provide our QA sign-off recommendation.
+
+**Key point to highlight in the interview:** As QA Lead, my responsibility is not just to track test execution. I ensure requirements are understood early, dependencies are identified, critical scenarios are prioritized, automation runs in parallel, and stakeholders have clear visibility of release quality.
+
+
+
+
+
+Q - Walk me through your production hotfix process and what goes into an RCA and what is RCA.
+
+A hotfix is an urgent code change made to resolve a critical production issue without waiting for the next planned release.
+
+In our project, the process generally works like this:
+
+1. Incident Identification: A production issue is reported by the support or incident management team. The issue is assessed based on customer impact, business criticality and severity.
+
+2. Hotfix Approval: If the issue is critical and cannot wait for the next release, the technical lead, business stakeholders and relevant leadership discuss and approve the hotfix.
+
+3. Issue Analysis: As QA, I review the reported steps, understand the affected business flow and work with developers to reproduce the issue in a lower environment. We also analyse application logs in Kibana wherever required.
+
+4. Impact Analysis: We identify the affected functionality and related business flows to determine the testing scope.
+
+5. Fix Deployment: The development team implements the fix and deploys the updated build to the lower environment.
+
+6. QA Validation: We validate the original failing scenario and execute focused regression testing around the impacted functionality. We prioritize API tests where applicable, followed by relevant UI automation and manual validation.
+
+7. Test Results: We share the execution results, defects and any outstanding risks with stakeholders to support the release decision.
+
+8. Production Validation: After the approved hotfix is deployed, QA performs basic smoke testing on critical customer flows. The production team monitors logs, alerts and customer impact.
+
+9. RCA: Once the issue is resolved, we conduct a Root Cause Analysis to understand why the issue occurred and how to prevent it from happening again.
+
+
+
+Q - What is RCA?
+
+### **1. Production Hotfix Process**
+
+**First, what is a hotfix?**
+
+A hotfix is an urgent code change made to resolve a critical production issue without waiting for the next planned release.
+
+In our project, the process generally works like this:
+
+1\. **Incident Identification:** A production issue is reported by the support or incident management team. The issue is assessed based on customer impact, business criticality and severity.
+
+2\. **Hotfix Approval:** If the issue is critical and cannot wait for the next release, the technical lead, business stakeholders and relevant leadership discuss and approve the hotfix.
+
+3\. **Issue Analysis:** As QA, I review the reported steps, understand the affected business flow and work with developers to reproduce the issue in a lower environment. We also analyse application logs in Kibana wherever required.
+
+4\. **Impact Analysis:** We identify the affected functionality and related business flows to determine the testing scope.
+
+5\. **Fix Deployment:** The development team implements the fix and deploys the updated build to the lower environment.
+
+6\. **QA Validation:** We validate the original failing scenario and execute focused regression testing around the impacted functionality. 
+We prioritize API tests where applicable, followed by relevant UI automation and manual validation.
+
+Risk-based validation in lower env: Once Dev deploys the fix, we don’t waste time running our full 4-hour E2E regression suite. Instead, we review Dev’s code changes in the repo, manually validate the failing flow, run impacted API tests first, and then execute targeted UI regression for connected flows.
+
+
+7\. **Test Results:** We share the execution results, defects and any outstanding risks with stakeholders to support the release decision.
+
+We share test results and any remaining regression risk for release approval. After Dev/Release deploys to production, QA runs our automated production smoke suite and verifies the affected flow manually while support monitors logs and alerts.
+
+
+
+8\. **Production Validation:** After the approved hotfix is deployed, QA performs basic smoke testing on critical customer flows. The production team monitors logs, alerts and customer impact.
+
+9\. **RCA:** Once the issue is resolved, we conduct a Root Cause Analysis to understand why the issue occurred and how to prevent it from happening again.
+
+### **2. What is RCA?**
+
+**RCA stands for Root Cause Analysis.**
+
+It is a structured process used to identify the actual reason behind a production issue, understand how it escaped testing and define corrective and preventive actions to avoid recurrence.
+
+The objective is not to blame an individual or team, but to identify process or technical gaps and improve quality.
+
+### **3. What goes into an RCA report?**
+
+1. **Incident Summary:** What happened, when it happened and which functionality was affected.
+2. **Business Impact:** How the issue affected customers, business operations or services.
+3. **Timeline:** Important events from issue identification to resolution.
+4. **Root Cause:** The actual technical or functional reason behind the issue.
+5. **Testing Gap Analysis:**
+   - Was the affected scenario covered in regression?
+   - Was it executed during the previous release?
+   - If executed, why was the issue not detected?
+   - Was there a test data, environment or requirement gap?
+6. **Fix Details:** What code or configuration change was implemented to resolve the issue.
+7. **Corrective and Preventive Actions:**
+   - Add the missed scenario to the regression suite.
+   - Improve test data coverage.
+   - Update test cases or acceptance criteria.
+   - Improve validation wherever required.
+8. **Action Owners:** Assign owners and target dates for the identified improvements.
+
+### **4. What happens after RCA?**
+
+- We conduct an RCA discussion with the development and QA teams.
+- We identify the gaps and agree on preventive actions.
+- We update the regression suite with the missed scenarios.
+- We document the RCA and share it with stakeholders.
+- We publish the RCA in our internal knowledge repository, ETWiki, for future reference.
+
+**Key point to highlight as QA Lead:**
+
+My responsibility during a hotfix is to ensure focused, risk-based validation within a tight timeline. After resolution, I also ensure that we understand why the issue escaped testing, strengthen our regression coverage and prevent similar issues in future releases.
+
+
+
+
+
+Q - Does your testing team do Shift-Left? How do you practice it?
+
+Our core mindset: For us, Shift-Left isn't just about testing faster. It means preventing defects early by embedding quality into requirement planning, development and CI pipelines.
+
+1. Early Requirement Involvement – Three Amigos:
+- Our QA team, including individual QA engineers and not just leads, participates in sprint planning and story refinement alongside developers and Product Owners.
+- We clarify acceptance criteria, business scenarios, negative scenarios and boundary conditions before development starts.
+2. Requirement Clarity and Testability:
+- As QA Lead, I ensure requirements are clear and testable.
+- We identify required test data, edge cases, third-party integrations and other service dependencies.
+- We also understand which applications are impacted and how data will flow across them.
+- The objective is to avoid unclear requirements and late surprises during E2E testing.
+3. Promoting the Test Pyramid:
+- I encourage development teams and technical leads to follow the test pyramid.
+- We push for more unit and integration testing at lower levels, while keeping UI automation focused on critical business flows and important UI functionalities.
+- This helps catch defects earlier and avoids unnecessary dependency on slow E2E UI tests.
+4. Early Automation Preparation:
+- Our automation team identifies suitable scenarios during refinement itself.
+- Wherever feasible, we can start preparing automation scripts alongside development.
+- For scenarios involving external dependencies, we explore mocking or service virtualization, provided the scenarios are suitable and not overly complex.
+5. CI/CD Integration:
+- We encourage teams to integrate automated checks into CI pipelines so that failures are identified early rather than waiting for the complete regression cycle.
+Example:
+
+In one of our telecom features, product availability was restricted to specific PIN codes. During refinement, we clarified supported and unsupported PIN codes, identified the required test data and discussed negative scenarios with the PO and development team. This helped us prepare test coverage before the build was available in QA.
+
+
+
+Q - ### **How Does Your Team Get Release Requirements and Which Tools Do You Use?**
+
+1\. **Requirement Management – Jira:**
+
+- All release requirements and user stories are managed in Jira.
+- We create an **Epic for each major feature or business capability** planned for the release.
+- Each Epic contains multiple features, and each feature is owned by the respective application team.
+- These features are further broken down into user stories that development teams implement.
+
+2\. **E2E Test Scenario Preparation:**
+
+- Our E2E QA team reviews each Epic and its associated user stories.
+- We prepare end-to-end test scenarios covering complete business journeys, including happy paths and negative scenarios.
+- Happy-path scenarios are given higher priority, followed by negative and edge scenarios based on risk.
+
+3\. **Test Plan Review:**
+
+- Once scenarios are prepared, we conduct a walkthrough with the relevant stakeholders to validate the E2E coverage.
+- After review, we upload the test plan into **OpenText ALM Octane**.
+
+4\. **Release Test Management – Octane:**
+
+- For every release, we create a new test cycle in Octane.
+- Within the cycle, we maintain separate folders for:
+  - In-Progress Testing
+  - Regression Testing
+- We upload the corresponding test scenarios into these folders.
+
+5\. **Test Execution and Tracking:**
+
+- During execution, the team updates each scenario's status as **Passed, Failed or Blocked**.
+- For failed scenarios, we link the corresponding defect ID.
+- We use Octane to track execution progress, defects and overall testing status.
+
+**In short, we use Jira for requirement and story management, and OpenText ALM Octane for E2E test planning, test execution and release-level test tracking.**
+
+
+
+
+Q - ### **What Are the Major Challenges Your Team Has Faced in Testing or Automation?**
+
+In our E2E project, we have faced a few challenges, mainly because multiple application teams work together to deliver one business feature.
+
+**1. Defect Ownership and Cross-Team Collaboration**
+
+- Since we perform E2E testing across multiple applications, sometimes a defect is identified in one application but the actual root cause lies in an upstream application where the data originates.
+- When we assign the defect to the team where we observed the issue, they sometimes reject it, saying the issue belongs to another application.
+- This creates delays in identifying the correct ownership and resolving the defect.
+- We address this through defect triage calls, involving the relevant application teams and following up with team leads to ensure the right people participate.
+- This is particularly challenging when five or more application teams are involved in a single Epic.
+- **Impact:** Delayed defect resolution can block other P1/P2 E2E scenarios.
+
+**2. Delayed Build Availability in QA Environment**
+
+- Sometimes builds are not deployed to the QA environment as per the release schedule.
+- One application team may be waiting for an upstream application team to complete its deployment before proceeding with its own deployment.
+- These dependencies create a chain of delays and reduce the available E2E testing window.
+- We follow up with respective teams, track deployment dependencies and highlight the impact during release status calls.
+- **Impact:** Less time for E2E testing, regression execution and defect retesting.
+
+**Key takeaway:** The biggest challenges are not always related to automation scripts or frameworks. In an E2E environment, cross-application dependencies, clear defect ownership and timely build availability are equally important for successful release delivery.
+
+
+
+
+
+
+
+
+
+
+Q ### **How Do You Make a Go/No-Go Recommendation for a Release?**
+
+**My approach is to make a recommendation based on testing evidence, business impact and release risk, not simply on the number of test cases passed.**
+
+As QA Lead, my responsibility is to evaluate release quality and communicate risks clearly. The final Go/No-Go decision is taken by authorized stakeholders or the release governance team.
+
+I follow these steps:
+
+1\. **Review Test Execution Results:**
+
+- Check how many P1/P2 scenarios are executed, passed, failed or blocked.
+- Ensure critical business workflows have been tested.
+- Review planned test execution and required coverage.
+
+2\. **Analyse Open Defects:**
+
+- Review open defects based on severity, business impact and affected functionality.
+- Check whether any workaround is available.
+- For example, a customer being unable to complete a payment is critical, whereas a report alignment issue may be medium or low priority.
+
+3\. **Evaluate Release Exit Criteria:**\
+My testing completion criteria mainly cover:
+
+- Critical business workflows are tested.
+- Planned test scenarios are executed.
+- Required test coverage and pass-rate expectations are met.
+- High and critical defects are fixed and verified.
+- Testing results and outstanding risks are reviewed with stakeholders.
+
+4\. **Prepare QA Sign-off:**\
+Once the analysis is complete, I share a report covering:
+
+- Overall test execution status and coverage.
+- P1/P2/P3 scenario results.
+- High and critical defects closed and verified.
+- Remaining open defects, their business impact and workarounds.
+- Any deferred testing and associated risks.
+- Major feature walkthrough or demo status.
+
+5\. **Provide Go/No-Go Recommendation:**
+
+- If critical business flows are successfully tested, P1/P2 scenarios are completed and high/critical defects are closed, I can recommend proceeding, provided remaining risks are understood and accepted.
+- If critical scenarios are blocked, high-impact defects remain open or testing coverage is insufficient, I recommend postponing the release or resolving those issues first.
+- For lower-priority defects, I communicate the impact and let stakeholders decide whether to accept the risk.
+
+6\. **Final Decision:**\
+I share my QA recommendation and supporting evidence with release governance. The authorized stakeholders make the final Go/No-Go decision.
+
+
+
+
+Q ### **How Do You Handle Risks Identified Before the Release Date?**
+
+One important thing is that **we don't wait until the last day to communicate that testing is incomplete.**
+
+Whenever we identify a release risk, we highlight it in our daily status reports and release meetings. Depending on the severity, we change the status from Green to Amber or Red.
+
+Some examples of early warning signs are:
+
+- Builds are not available in the lower environment as per schedule or are delayed by several days.
+- Deployed builds are unstable and smoke testing fails.
+- Multiple critical defects are identified, blocking P1/P2 scenarios.
+- Upstream application dependencies are delaying integrated testing.
+
+This ensures stakeholders are aware of risks early and have enough time to take corrective action.
+
+**Strong closing statement for the interview:**
+
+"My responsibility as QA Lead is not to make the final business decision, but to provide an honest, evidence-based quality assessment. I make sure stakeholders understand what has been tested, what is still pending, which defects remain open and what risks they are accepting before making the Go/No-Go decision."
+
+
+
+
+Q- 
+1. What KPIs Do You Track from an Automation Perspective?
+For every release, we track the following automation metrics:
+
+1. Planned vs Completed Automation: How many automation scenarios were planned for the release versus how many were completed.
+
+2. Automation Coverage: Total P1/P2/P3 regression scenarios automated versus pending scenarios. This helps us understand coverage across priority levels.
+
+3. Defects Identified by Automation: Number of defects identified through automation, categorized by severity such as P1, P2 and P3.
+
+4. Manual Effort Saved: Number of manual regression hours saved through automation in each release.
+
+5. First-Pass Percentage: Percentage of automated scenarios that pass on their first execution without requiring a rerun. This helps us understand test stability and identify potential flakiness.
+
+
+
+Q - 2. How Do You Evaluate Automation ROI?
+Our primary objective is to automate repetitive regression scenarios so that the team doesn't have to execute the same scenarios manually in every release.
+
+We calculate ROI mainly through manual regression effort saved.
+
+Example from our project:
+- A complete set of E2E regression flows takes approximately 3 hours of manual execution.
+- When these scenarios are automated and scheduled through CI, execution requires no continuous manual intervention.
+- The team spends approximately 1–2 hours reviewing and consolidating execution results.
+So, we save approximately 95% of the manual execution effort, assuming 3 hours of manual execution versus 1–2 hours of result analysis.
+
+Apart from effort savings, automation also helps us:
+- Identify defects earlier through repeated regression execution.
+- Provide faster feedback to development teams.
+- Improve regression coverage and release confidence.
+Closing statement:
+
+"My focus is not just on increasing automation coverage. I measure success through reliable execution, defects identified, regression time saved and the overall reduction in repetitive manual effort."
+
+
+
+
+Q ### **How Do You Report to Non-Technical Stakeholders?**
+
+I avoid sharing too many technical details, such as locator failures, script exceptions or framework-level issues. Instead, I focus on automation coverage, execution progress, critical defects, execution efficiency, risks, blockers and overall status.
+
+Our team follows four types of reporting:
+
+1\. **Release Kick-off Report:**
+
+- Share the automation scope planned for the release.
+- Identify business flows and P1/P2/P3 scenarios planned for automation.
+- Share expected deliverables and priorities.
+
+2\. **Daily Status Report:**
+
+- Share portfolio-wise automation progress: completed, pending and blocked scenarios.
+- Report defects identified through automation, including defect IDs and severity.
+- Highlight daily team activities, such as scenarios automated, framework enhancements and support provided to other teams.
+- Report risks and blockers, such as pending access requests, application downtime, Jenkins/CI issues, database downtime or infrastructure problems.
+- Mention overall status as Green, Amber or Red depending on progress and impact.
+
+3\. **Weekly Status Report:**
+
+- Shared every Friday at EOD.
+- Summarize what the team worked on and completed during the week.
+- Highlight automation progress, defects identified and pending activities.
+- Report total downtime hours and major blockers.
+
+4\. **Monthly / Release Summary:**
+
+- Compare planned automation deliverables against actual achievements.
+- Share total scenarios automated and defects identified during the release.
+- Highlight overall automation coverage, manual effort saved and execution efficiency.
+- Summarize blockers, application/infra downtime and their impact on delivery.
+- Discuss improvement opportunities during the release retrospective.
+
+### **How Do You Use These Reports?**
+
+- We use daily reports to identify immediate blockers and take corrective actions.
+- Weekly reports help track delivery progress and recurring issues.
+- Monthly reports help evaluate overall performance, automation improvements and release-level challenges.
+- During retrospectives, we discuss recurring issues and identify ways to improve the process for upcoming releases.
+
+**Strong closing statement:**
+
+"My objective is to give stakeholders clear visibility into what we planned, what we achieved, what is blocking us and whether there is any risk to release commitments. I translate technical execution details into delivery progress, business impact and actionable risks."
+
+
+
+
+Q - How do you decide automation scenarios for the current sprint and allocate work to the team?
+I follow two steps: first, finalizing the automation scope, and second, calculating team capacity and allocating work.
+
+1. Finalizing automation scenarios
+
+1. Existing regression backlog: We already have a large regression suite that needs to be automated. In the initial phase, we discussed with the Architect and Portfolio Leads and classified scenarios as P1, P2 and P3 based on business flows and criticality.
+
+2. New features in every release: Whenever new features are introduced, the Architect reviews them and decides whether the new flow should become part of the regression suite.
+
+3. Check existing automation coverage: If a new flow is selected for regression, we check whether a similar flow or script already exists. Based on that:
+- If an existing script needs changes, we update it.
+- If it is a completely new flow, we plan new scenario development.
+4. Automation feasibility: Before adding a scenario to the regression automation backlog, we check whether it is technically feasible and suitable for automation.
+
+5. Update the backlog and prioritize: Based on these decisions, we keep updating the regression automation backlog release by release. We pick P1 and P2 scenarios first, followed by P3, depending on priority and available capacity.
+
+2. Calculating team capacity and allocating work
+
+1. Calculate availability: We maintain a team calendar where everyone updates their planned leaves. We consider approximately 6 productive working hours per person per day, keeping the remaining time for meetings, follow-ups and other activities.
+
+   Our capacity calculation is:
+
+Available hours = (Working days × 6) − Leave hours
+
+2. Consider estimated effort: Since P1, P2 and P3 scenarios are already estimated, we compare the total effort against the available capacity of our six-member team.
+
+3. Distribute the workload: We distribute the work across team members, considering their respective application portfolios, technical knowledge and availability. Apart from new automation development, the allocation also covers:
+- Regression automation execution and maintenance of existing scripts.
+- Smoke and sanity testing.
+- Test data generation support for different application teams, based on their configurations. This may involve updating scripts to generate the required test data.
+- Framework and script maintenance.
+- Reporting and coordination activities.
+4. Track progress: We review progress through daily status checks, identify blockers and redistribute work if required to ensure sprint commitments are met.
+
+Closing statement:
+
+My approach is to maintain a prioritized automation backlog, select scenarios based on business criticality and automation feasibility, and allocate work based on realistic team capacity. I also ensure that ongoing regression execution, script maintenance and support activities are considered while planning new automation development.
+- What is your current KT process, what flaws do you see in it, and what is your vision for onboarding a new joiner?
+
+
+
+
+
+Q - How do you or your team share estimates for automation?
+Our estimation approach is based on the complexity of the scenario, application coverage and whether we are developing a completely new flow or updating an existing automation script.
+
+1. Estimation for a completely new E2E flow
+
+For example, consider a new E2E flow that covers multiple applications, more than 10 pages and has no existing automation coverage.
+Activity	Estimated effort
+Understanding the flow and identifying locators across applications	3 hours
+Creating reusable methods, utilities and required framework changes	2 hours
+Local execution, debugging and stabilization in CI	2 hours
+Total	7 hours
+
+2. Estimation for an existing flow update
+
+If the flow is already automated and we only need to update existing scripts, locators or add a few steps, our estimate is approximately 4 hours.
+
+This includes:
+- Understanding the change and identifying impacted scripts.
+- Updating existing locators or reusable methods.
+- Local execution, debugging and validation.
+3. Estimation for API automation
+
+For API scenarios, we estimate based on:
+- Request and response complexity.
+- Authentication and test data dependencies.
+- Number of validations and business rules.
+- Reusable API methods or utilities required.
+- Positive, negative and boundary scenarios.
+- Execution and debugging in CI.
+Simple API scenarios may take less effort, while complex workflows involving multiple dependent API calls require additional estimation.
+
+4. Review and AI-assisted development
+- We include peer review and validation of the implementation as part of our estimation.
+- We leverage GitHub Copilot to accelerate script development, generate code suggestions and assist with repetitive coding.
+- However, the team reviews AI-generated code, validates the logic and ensures it follows our framework standards.
+- We don't reduce estimates blindly because AI is being used; the final estimate still considers development, debugging, review and stabilization.
+5. Finalizing and communicating estimates
+
+Once the team completes the assessment, we consolidate the estimates, compare them against available capacity and share the planned effort and ETA with the relevant stakeholders.
+
+Closing statement: Our estimates are activity-based and consider development, framework reusability, execution, stabilization and review—not just the time required to write the script.
+
+Note: The 7-hour and 4-hour figures are your team's indicative estimates. For a larger or more complex flow, additional contingency may be needed for dependencies, environment issues or unexpected changes.
+
+
+
+
+Q - Q2. How do you track your team's deliverables?
+We maintain two levels of tracking: a release-wise execution tracker and a master automation backlog.
+
+1. Release-wise tracking sheet
+
+For every sprint/release, we maintain a shared Excel tracker with the following details:
+- Scenario or task picked up by each team member.
+- Estimated effort in hours.
+- Planned ETA or target completion date.
+- Percentage of completion.
+- Daily progress comments.
+- Defect IDs, wherever a scenario is blocked due to application issues.
+- Blockers such as environment downtime, access issues or test data dependencies.
+2. Daily progress tracking
+- Each team member updates their progress in the shared tracker.
+- During daily status calls, we review planned versus actual progress.
+- If something is blocked, we capture the reason, defect ID or dependency and follow up with the respective team.
+- If a task is taking longer than estimated, we understand the reason and assess its impact on the release commitment.
+3. Master automation backlog
+
+We also maintain a master Excel sheet for the complete regression automation suite.
+- It contains the overall regression scenarios categorized by application portfolio and priority (P1/P2/P3).
+- Whenever a new scenario is automated, we update its status in the master sheet.
+- Existing scripts that need enhancement or maintenance are also tracked.
+- This gives us visibility into total scenarios, completed automation and pending backlog.
+4. Release-level reporting
+
+At the end of each sprint/release, we compare planned versus completed deliverables, identify pending scenarios and capture reasons for delays.
+
+
+==================================================================================================================================
+
+Check Mukesh Otwani questions also - Test ARchitecture sheet
+
+
+
+-If a critical production bug escaped automated testing, how would you investigate it, handle it, and prevent a similar issue in the future?
+
+- Does your current project have a testing strategy? What should it contain, and how does a test strategy relate to a test plan?
+
+- If there is not enough time to complete testing before a release, how would you handle it?
+
+- How do you handle disagreements within your team about automation tools and approaches?
+
+- If team members still disagree, would you require them to use the chosen tool, or investigate their concerns? How would you proceed?
+
+- Tell me about a conflict with a colleague, architect, or developer and how you resolved it.
+
+
+-  Describe a Time you Mentored Or Coached Junior automatin engineers?
+
+
+- Why Do We Need Automation? 
+
+
+- Defect leakage to production is increasing. What do you do?
+
+- Which quality metrics do you track and report and why those?
+
+- How do you apply risk based testing in your projects?
+
+-
+=================================================================================================================================
+
+
+
+
+
+
+  
+  
+  
+  
+  
+
+
+
+- 
+
+
+
+
+
+
+
+
+5- 
+
+

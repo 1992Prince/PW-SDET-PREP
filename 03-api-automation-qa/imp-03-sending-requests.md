@@ -109,6 +109,7 @@ Promise<APIResponse>
 
 Almost every HTTP method accepts an optional **options** object.
 
+- `H - D - P - F - M - T` - `HTTP Data Passes From My Terminal`
 ```ts
 request.post(url, {
     headers,
@@ -202,9 +203,20 @@ await request.get('/booking', {
 
 Used when API expects
 
+- Used when we want to send data in key-value pair format to an API, similar to submitting a traditional HTML form
+- We pass the data using the form parameter inside Playwright's request options
+- The data is sent in `application/x-www-form-urlencoded` format.
+- Playwright automatically converts the key-value pairs into URL-encoded data and sets the appropriate Content-Type header.
+- Commonly used in login APIs, OAuth token APIs and legacy applications that accept form-based data.
+- In Postman, we can send the same data by selecting Body → x-www-form-urlencoded and providing the key-value pairs.
+
 ```
 application/x-www-form-urlencoded
 ```
+
+- Sends data as URL-encoded key-value pairs instead of JSON.
+- Commonly used in login APIs, OAuth token endpoints and legacy applications.
+- Playwright automatically encodes the form data.
 
 Example
 
@@ -215,6 +227,8 @@ await request.post('/login', {
         password: 'password123'
     }
 });
+
+// and data will be transmitted as : username=admin&password=password123
 ```
 
 ---
@@ -222,13 +236,21 @@ await request.post('/login', {
 ## 5. multipart
 
 Used for file upload.
+- Used when we want to upload files to an API, such as PDF, images, documents, etc.
+- We pass the file or a combination of file and text fields using the multipart parameter.
+- The data is sent in multipart/form-data format.
+- Playwright automatically sets the appropriate Content-Type header, including the required boundary
+- Commonly used in file upload APIs.
+- In Postman, we can send the same request by selecting `Body → form-data`, then adding the file under the required key and changing its type from Text to File.
 
 Example
 
 ```ts
 await request.post('/upload', {
     multipart: {
-        file: fs.createReadStream('./sample.pdf')
+        file: fs.createReadStream('./sample.pdf'),
+        username: 'admin',
+        documentType: 'invoice'
     }
 });
 ```
