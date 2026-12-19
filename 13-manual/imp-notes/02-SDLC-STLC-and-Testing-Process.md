@@ -33,7 +33,7 @@ Testing levels define **at which stage of the application** we perform testing.
 
 1. **Unit Testing:** Developers test individual functions or components.  
    Example: Validating the discount calculation function.
-2. **Integration Testing:** Validates communication between different modules.  
+2. **Integration Testing:** Validates communication between different modules/components.  
    Example: Order service communicating with payment and inventory services.
 3. **System Testing:** Validates the complete application end-to-end against requirements.  
    Example: Login → Search Product → Add to Cart → Payment → Order Confirmation.
@@ -63,6 +63,7 @@ Checks if a new build is stable enough for detailed testing (Build Verification)
 ### Sanity Testing – Narrow & Deep
 
 Run after a minor bug fix or code change to verify that specific area and its immediate surrounding logic.
+Executes E2E tests related to that area only[narroow and deep].
 
 **Telecom example:** After fixing an “auto-renew recharge” bug, testing the full auto-renew flow and wallet balance, while skipping unrelated areas like Profile.
 
@@ -103,6 +104,7 @@ Ensures new code changes or fixes haven't broken existing, unchanged functionali
 - Acceptance Criteria validated and automation scripts added (“automate as you go”).
 - Zero open Critical/High defects (or formally deferred with team agreement).
 - Code reviewed/merged, test evidence attached (screenshots/videos), demo-ready for Sprint Review, and daily status/metrics shared with stakeholders.
+- Sigg off email sent to stakeholders
 
 ## 7. RTM & Test Coverage
 

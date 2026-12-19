@@ -33,7 +33,7 @@ Risk Mitigation simply means spotting what could go wrong before it happens and 
 ## 5. Verification vs. Validation
 
 - **Verification (Static):** Answers, “Are we building the product right?” It involves no code execution—just reviewing requirement documents, designs, and walkthroughs.
-- **Validation (Dynamic):** Answers, “Did we build the right product?” It involves actually executing test cases on the live system to confirm it meets user needs.
+- **Validation (Dynamic):** Answers, “Did we build the right product?” It involves actually executing test cases on the live system to confirm it meets user needs and business requirements.
 
 **Telecom example:**
 - **Verification:** Reviewing the recharge SRS document to confirm the ₹199 offer amount is specified correctly.

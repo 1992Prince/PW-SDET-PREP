@@ -28,6 +28,7 @@ In Waterfall, testing happens at the very end, bugs are found late, and changes 
 Happens before sprint planning; the PO explains upcoming stories.
 
 **QA Role:** Validate acceptance criteria, flag missing requirements, and identify edge cases and test data needs early.
+             make sure stores are testable, and understand the 3rd party dependencies or upstream and downstream dependecies and flows and test data understanding.
 
 **Example:** For a “Reset Password” story, QA asks:
 - What if the email doesn't exist?
